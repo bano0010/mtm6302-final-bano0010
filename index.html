@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipStudy: Flashcard Trainer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>FlipStudy</h1>
+        <p>Test yourself.</p>
+    </header>
+    <main>
+        <!-- Feature 1- Create a new flashcard -->
+        <section class="create-card">
+            <h2>Create a Card</h2>
+            <form id="card-form">
+                <label for="question">Question</label>
+                <textarea id="question" name="question" maxlength="120" required
+                    placeholder="Enter your question"></textarea>
+                <label for="answer">Answer</label>
+                <textarea id="answer" name="answer" maxlength="250" required placeholder="Enter your answer"></textarea>
+
+                <button type="submit" id="save-card">
+                    Save Card
+                </button>
+
+                <p id="form-message" role="status"></p>
+
+
+            </form>
+
+        </section>
+
+        <!-- Feature 2 - Section where students study their flashcards-->
+        <section class="study-section">
+            <h2>Study Flashcards</h2>
+
+            <!-- Empty State - Show a message when there are no cards -->
+            <div id="empty-state" class="empty-state" hidden>
+                <p>No cards yet. Create your first card above.</p>
+            </div>
+
+
+            <!-- Feature 4 - Filter Flashcards -->
+            <div class="filters">
+                <button type="button" id="all-cards" aria-pressed="true">
+                    All Cards
+                </button>
+
+                <button type="button" id="still-learning" aria-pressed="false">
+                    Still Learning
+                </button>
+            </div>
+
+            <!-- Card Counter Show the current card number-->
+            <p id="card-counter">Card 1 of 3</p>
+
+            <!-- Flashcard Display the question and answer -->
+            <article class="flashcard" id="flashcard">
+                <h3>Question</h3>
+                <p id="card-question">What does HTML stand for?</p>
+
+                <!-- Answer is hidden at first -->
+                <div id="answer-area" hidden>
+                    <h3>Answer</h3>
+                    <p id="card-answer">
+                        HyperText Markup Language
+                    </p>
+                </div>
+
+                <p id="card-status">Status: Still learning</p>
+            </article>
+
+            <!-- Study Controls -->
+            <div class="study-actions">
+                <button type="button" id="show-answer">
+                    Show Answer
+                </button>
+
+                <div id="mark-actions" hidden>
+                    <button type="button" id="got-it">
+                        Got it
+                    </button>
+
+                    <button type="button" id="mark-learning">
+                        Still learning
+                    </button>
+                </div>
+
+                <button type="button" id="next-card" hidden>
+                    Next Card
+                </button>
+
+                <button type="button" id="delete-card">
+                    Delete Card
+                </button>
+            </div>
+
+            <p id="study-message" role="status"></p>
+
+            <!-- Show a message when all cards are finished -->
+            <div id="end-message" hidden>
+                <p>You've reached the end of the deck.</p>
+                <button type="button" id="start-over">
+                    Start Over
+                </button>
+            </div>
+        </section>
+
+        <!-- Delete Card Confirmation -->
+        <dialog id="delete-dialog">
+            <h2>Delete this card?</h2>
+            <p>This cannot be undone.</p>
+
+            <div class="dialog-actions">
+                <button type="button" id="cancel-delete">
+                    Cancel
+                </button>
+
+                <button type="button" id="confirm-delete">
+                    Delete
+                </button>
+            </div>
+        </dialog>
+
+        <!-- Delete All Cards Confirmation -->
+        <dialog id="delete-all-dialog">
+            <h2>Delete all cards?</h2>
+            <p>This cannot be undone.</p>
+
+            <div class="dialog-actions">
+                <button type="button" id="cancel-delete-all">
+                    Cancel
+                </button>
+
+                <button type="button" id="confirm-delete-all">
+                    Delete
+                </button>
+            </div>
+        </dialog>
+
+
+        <!-- Delete All Cards -->
+        <section class="clear-section">
+            <button type="button" id="delete-all">
+                Delete All Cards
+            </button>
+        </section>
+
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

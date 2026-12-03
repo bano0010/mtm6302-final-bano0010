@@ -1,0 +1,261 @@
+/* Step 1 - General page styles */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #F4F9FD;
+    color: #263B50;
+    line-height: 1.6;
+}
+
+/* Step 2 - Header */
+header {
+    text-align: center;
+    margin: 30px auto;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #606b80;
+}
+
+/* Step 3 - Main content */
+main {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+section {
+    margin-bottom: 25px;
+}
+
+.create-card,
+.study-section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    font-size: 24px;
+    margin-top: 0;
+}
+
+/* Step 4 - Form */
+label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 5px;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 90px;
+    padding: 12px;
+    border: 1px solid #a5aec0;
+    border-radius: 8px;
+    font: inherit;
+    resize: vertical;
+}
+
+/* Step 5 - Buttons */
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: #315779;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #24445F;
+}
+
+button:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 3px;
+}
+
+#save-card {
+    margin-top: 20px;
+    width: 100%;
+}
+
+/* Step 6 - Filters */
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filters button {
+    flex: 1;
+    background-color: #DCECF8;
+    color: #263B50;
+    border: 2px solid #C7DFEF;
+}
+
+.filters button[aria-pressed="true"] {
+    background-color: #315779;
+    color: white;
+    border-color: #315779;
+    outline: 2px solid #315779;
+    outline-offset: 2px;
+}
+
+.filters button:hover {
+    background-color: #C7DFEF;
+    color: #263B50;
+}
+
+.filters button[aria-pressed="true"]:hover {
+    background-color: #24445F;
+    color: white;
+}
+
+/* Step 7 - Flashcard */
+#card-counter {
+    text-align: center;
+    color: #606b80;
+}
+
+.flashcard {
+    border: 2px solid #ccd5e5;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    min-height: 190px;
+    background-color: #fafbff;
+}
+
+.flashcard h3 {
+    font-size: 16px;
+    color: #52617a;
+}
+
+#card-question,
+#card-answer {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#card-status {
+    font-size: 16px;
+}
+
+/* Step 8 - Study buttons */
+.study-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.study-actions button {
+    flex: 1;
+}
+
+#mark-actions:not([hidden]) {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+#delete-card,
+#delete-all {
+    background-color: #a63737;
+}
+
+#delete-card:hover,
+#delete-all:hover {
+    background-color: #872B2B;
+}
+
+.clear-section {
+    text-align: center;
+    padding: 20px;
+}
+
+/* Step 9 - Messages */
+#form-message,
+#study-message {
+    min-height: 24px;
+    font-weight: bold;
+}
+
+.empty-state {
+    padding: 20px;
+    text-align: center;
+    background-color: #f0f3f9;
+    border-radius: 8px;
+}
+
+/* Step 10 - Confirmation dialogs */
+dialog {
+    width: min(90%, 400px);
+    border: none;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.dialog-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.dialog-actions button {
+    flex: 1;
+}
+
+/* Keep hidden elements hidden */
+[hidden] {
+    display: none !important;
+}
+
+/* Step 11 - Mobile responsive layout */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .create-card,
+    .study-section {
+        padding: 18px;
+    }
+
+    .filters,
+    .study-actions,
+    #mark-actions:not([hidden]) {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .flashcard {
+        padding: 18px;
+    }
+}
